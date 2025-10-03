@@ -1,0 +1,108 @@
+<style>
+ .heading_text_padding{
+    Padding :{{section.settings.padding}}px;
+    font-size:{{ section.settings.font_size }}px;
+ }
+</style>
+
+
+
+<div>
+{% comment %} <h1 >{{section.settings.padding }}</h1> {% endcomment %}
+<h1 class="heading_text_padding"> {{ section.settings.heading_text }}</h1>
+<p> {{ section.settings.paragraph_text }} </p>
+<p> {{ section.settings.text_area }} </p>
+<div> {{ section.settings.Good_Bad }} </div>
+{% comment %} {{ section.settings.font_size }} {% endcomment %}
+ {% if section.settings.my_number > 0 %}
+{{ section.settings.my_number }}
+{% endif %}
+
+</div>
+
+
+{%schema%}
+{
+
+ "name": "Testing_ Code",
+ "settings": [
+    {
+    "type": "text",
+    "id": "heading_text",
+    "label": "Heading tag",
+    "default": "Heading text"
+    },
+
+    {
+    "type": "range",
+    "id": "padding",
+    "label": "Padding-value",
+    "min": 1,
+    "max": 100,
+    "unit": "px",
+    "default": 5
+    },
+
+    {
+    "type": "text",
+    "id": "paragraph_text",
+    "label": "Paragraph tag",
+    "default": "This Is Paragraph Tag"
+
+    },
+
+    {
+    "type": "textarea",
+    "id": "text_area",
+    "label": "Text area tag",
+    "default" :"That is text Area"
+    },
+
+    {
+    "type": "radio",
+    "id": "Good_Bad",
+    "label": "Radio",
+    "options": [
+    {
+    "value": "This is Good",
+    "label": "Good"
+    },
+    {
+    "value": "This is not Good",
+    "label": "Bad"
+    }
+    ]
+    },
+
+    {
+    "type": "range",
+    "id": "font_size",
+    "label": "Font Size",
+    "min": 1,
+    "max": 100,
+    "unit": "px",
+    "default": 10
+    },
+
+    {
+    "type": "number",
+    "id": "my_number",
+    "label": "My Number",
+    "default": 123
+    }
+
+ 
+ ],
+ 
+ "blocks": [],
+
+ "presets": [
+   {
+    "name": "Add test-section"
+   } 
+ ],
+
+
+
+}
+{%endschema%}
